@@ -12,6 +12,7 @@ const RUN_INPUT = {
   "endDate": "",
   "include13F": true,
   "includeForm4": true,
+  "deduplicate": false,
   "maxResults": 5,
   "startDate": "",
   "tickers": [

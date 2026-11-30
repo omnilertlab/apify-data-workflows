@@ -12,6 +12,7 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 ```json
 {
+  "deduplicate": false,
   "endDate": "",
   "filingTypes": [
     "8-K",
@@ -24,6 +25,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
   ]
 }
 ```
+
+Set `deduplicate: true` to skip filings already returned on an earlier run (named Key-Value Store `seen-sec-edgar`, 30-day retention) — skipped filings cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
 ## Files in this folder
 

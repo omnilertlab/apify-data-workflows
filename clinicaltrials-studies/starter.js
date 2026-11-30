@@ -12,7 +12,8 @@ const RUN_INPUT = {
   "maxResults": 5,
   "overallStatus": "any",
   "queryTerm": "diabetes",
-  "studyType": "any"
+  "studyType": "any",
+  "deduplicate": false
 };
 
 (async () => {

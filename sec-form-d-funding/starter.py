@@ -18,6 +18,7 @@ RUN_INPUT = {
     "industryGroup": "",
     "minAmountSoldUsd": 0,
     "onlyNew": false,
+    "deduplicate": False,
     "maxResults": 5,
     "startDate": "",
     "endDate": ""

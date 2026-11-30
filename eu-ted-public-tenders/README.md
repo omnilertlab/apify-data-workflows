@@ -14,11 +14,14 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 {
   "buyerCountry": "",
   "cpvCode": "",
+  "deduplicate": false,
   "maxResults": 5,
   "noticeType": "any",
   "searchTerm": "software"
 }
 ```
+
+Set `deduplicate: true` to skip tenders already returned on an earlier run (named Key-Value Store `seen-eu-ted`, 30-day retention) — skipped tenders cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
 ## Files in this folder
 

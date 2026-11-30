@@ -14,6 +14,7 @@ from apify_client import ApifyClient
 RUN_INPUT = {
     "buyerCountry": "",
     "cpvCode": "",
+    "deduplicate": False,
     "maxResults": 5,
     "noticeType": "any",
     "searchTerm": "software"

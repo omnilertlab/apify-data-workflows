@@ -9,6 +9,7 @@
 const { ApifyClient } = require('apify-client');
 
 const RUN_INPUT = {
+  "deduplicate": false,
   "endDate": "",
   "filingTypes": [
     "8-K",

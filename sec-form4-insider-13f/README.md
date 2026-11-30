@@ -15,6 +15,7 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
   "endDate": "",
   "include13F": true,
   "includeForm4": true,
+  "deduplicate": false,
   "maxResults": 5,
   "startDate": "",
   "tickers": [
@@ -22,6 +23,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
   ]
 }
 ```
+
+Set `deduplicate: true` to skip filings already returned on an earlier run (named Key-Value Store `seen-form4-13f`, 30-day retention) — skipped filings cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
 ## Files in this folder
 

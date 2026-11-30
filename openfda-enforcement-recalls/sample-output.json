@@ -17,6 +17,7 @@
     "country": "United States",
     "distributionPattern": "Nationwide",
     "codeInfo": "Lot #: 072915, Exp 10/29/2015",
-    "sourceUrl": "https://api.fda.gov/drug/enforcement.json?limit=5&skip=0"
+    "sourceUrl": "https://api.fda.gov/drug/enforcement.json?limit=5&skip=0",
+    "deduplicated": false
   }
 ]

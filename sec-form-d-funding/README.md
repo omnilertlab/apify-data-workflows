@@ -18,11 +18,14 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
   "industryGroup": "",
   "minAmountSoldUsd": 0,
   "onlyNew": false,
+  "deduplicate": false,
   "maxResults": 5,
   "startDate": "",
   "endDate": ""
 }
 ```
+
+Set `deduplicate: true` to skip filings already returned on an earlier run (named Key-Value Store `seen-form-d`, 30-day retention) — skipped filings cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
 ## Files in this folder
 

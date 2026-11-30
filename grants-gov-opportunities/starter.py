@@ -15,6 +15,7 @@ RUN_INPUT = {
     "agency": "",
     "closingWithinDays": 0,
     "includeDetails": true,
+    "deduplicate": false,
     "keyword": "",
     "maxResults": 5,
     "onlyNew": false,

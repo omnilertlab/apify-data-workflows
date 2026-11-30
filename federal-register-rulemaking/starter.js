@@ -11,6 +11,7 @@ const { ApifyClient } = require('apify-client');
 const RUN_INPUT = {
   "agency": "",
   "documentType": "any",
+  "deduplicate": false,
   "maxResults": 5,
   "searchTerm": "artificial intelligence"
 };

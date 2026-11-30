@@ -7,6 +7,7 @@
     "agencies": "Treasury Department",
     "abstract": "The Department of the Treasury will submit the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995, on or after the date of publication of this notice. The public is invited to submit comments on this request.",
     "htmlUrl": "https://www.federalregister.gov/documents/2026/11/30/2026-24266/agency-information-collection-activities-submission-for-omb-review-comment-request-fraudgov-tip",
-    "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24266.pdf"
+    "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24266.pdf",
+    "deduplicated": false
   }
 ]

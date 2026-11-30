@@ -15,9 +15,12 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
   "maxResults": 5,
   "overallStatus": "any",
   "queryTerm": "diabetes",
-  "studyType": "any"
+  "studyType": "any",
+  "deduplicate": false
 }
 ```
+
+Set `deduplicate` to `true` to skip studies already returned on an earlier run (named Key-Value Store `seen-clinicaltrials`, 30-day retention) — skipped studies cost nothing, and each saved item carries `deduplicated: true`.
 
 ## Files in this folder
 

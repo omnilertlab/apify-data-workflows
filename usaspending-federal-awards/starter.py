@@ -14,6 +14,7 @@ from apify_client import ApifyClient
 RUN_INPUT = {
     "awardType": "contracts",
     "endDate": "",
+    "deduplicate": False,
     "maxResults": 5,
     "search": "",
     "startDate": "2026-01-01"

@@ -14,6 +14,7 @@ from apify_client import ApifyClient
 RUN_INPUT = {
     "category": "drug",
     "classification": "",
+    "deduplicate": False,
     "endDate": "",
     "maxResults": 5,
     "search": "",

@@ -14,10 +14,13 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 {
   "agency": "",
   "documentType": "any",
+  "deduplicate": false,
   "maxResults": 5,
   "searchTerm": "artificial intelligence"
 }
 ```
+
+Set `deduplicate` to `true` for a zero-duplicate daily feed: documents already returned on an earlier run are skipped free (named Key-Value Store `seen-federal-register`, 30-day retention) and each saved item carries `deduplicated: true`.
 
 ## Files in this folder
 

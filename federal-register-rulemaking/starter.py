@@ -14,6 +14,7 @@ from apify_client import ApifyClient
 RUN_INPUT = {
     "agency": "",
     "documentType": "any",
+    "deduplicate": false,
     "maxResults": 5,
     "searchTerm": "artificial intelligence"
 }

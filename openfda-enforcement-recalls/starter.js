@@ -11,6 +11,7 @@ const { ApifyClient } = require('apify-client');
 const RUN_INPUT = {
   "category": "drug",
   "classification": "",
+  "deduplicate": false,
   "endDate": "",
   "maxResults": 5,
   "search": "",

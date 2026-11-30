@@ -13,6 +13,7 @@
     "items": "8.01,9.01",
     "size": 1029343,
     "isXBRL": true,
-    "sourceUrl": "https://data.sec.gov/submissions/CIK0000320193.json"
+    "sourceUrl": "https://data.sec.gov/submissions/CIK0000320193.json",
+    "deduplicated": false
   }
 ]

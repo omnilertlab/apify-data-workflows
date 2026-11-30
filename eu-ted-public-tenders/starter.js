@@ -11,6 +11,7 @@ const { ApifyClient } = require('apify-client');
 const RUN_INPUT = {
   "buyerCountry": "",
   "cpvCode": "",
+  "deduplicate": false,
   "maxResults": 5,
   "noticeType": "any",
   "searchTerm": "software"

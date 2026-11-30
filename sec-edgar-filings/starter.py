@@ -12,6 +12,7 @@ import os
 from apify_client import ApifyClient
 
 RUN_INPUT = {
+    "deduplicate": False,
     "endDate": "",
     "filingTypes": [
         "8-K",

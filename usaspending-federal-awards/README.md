@@ -14,11 +14,14 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 {
   "awardType": "contracts",
   "endDate": "",
+  "deduplicate": false,
   "maxResults": 5,
   "search": "",
   "startDate": "2026-01-01"
 }
 ```
+
+Set `deduplicate: true` to skip awards already returned on an earlier run (named Key-Value Store `seen-usaspending`, 30-day retention) — skipped awards cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
 ## Files in this folder
 

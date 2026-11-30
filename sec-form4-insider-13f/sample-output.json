@@ -27,6 +27,7 @@
     "holdingsCount": 0,
     "totalValueUsd": 0,
     "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/320193/000114036126045775/form4.xml",
-    "informationTableUrl": ""
+    "informationTableUrl": "",
+    "deduplicated": false
   }
 ]

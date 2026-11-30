@@ -15,7 +15,8 @@ RUN_INPUT = {
     "maxResults": 5,
     "overallStatus": "any",
     "queryTerm": "diabetes",
-    "studyType": "any"
+    "studyType": "any",
+    "deduplicate": False
 }
 
 client = ApifyClient(os.environ["APIFY_TOKEN"])

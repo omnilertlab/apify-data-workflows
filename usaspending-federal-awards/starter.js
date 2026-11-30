@@ -11,6 +11,7 @@ const { ApifyClient } = require('apify-client');
 const RUN_INPUT = {
   "awardType": "contracts",
   "endDate": "",
+  "deduplicate": false,
   "maxResults": 5,
   "search": "",
   "startDate": "2026-01-01"

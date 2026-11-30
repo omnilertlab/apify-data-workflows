@@ -13,6 +13,7 @@
     "enrollment": 48,
     "conditions": "Hypertension",
     "locations": "Medipol Mega University Hospital, Istanbul, Turkey (T\u00fcrkiye)",
-    "sourceUrl": "https://clinicaltrials.gov/study/NCT07189637"
+    "sourceUrl": "https://clinicaltrials.gov/study/NCT07189637",
+    "deduplicated": false
   }
 ]

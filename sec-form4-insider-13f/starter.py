@@ -15,6 +15,7 @@ RUN_INPUT = {
     "endDate": "",
     "include13F": true,
     "includeForm4": true,
+    "deduplicate": False,
     "maxResults": 5,
     "startDate": "",
     "tickers": [

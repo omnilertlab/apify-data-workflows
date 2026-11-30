@@ -14,6 +14,7 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 {
   "category": "drug",
   "classification": "",
+  "deduplicate": false,
   "endDate": "",
   "maxResults": 5,
   "search": "",
@@ -21,6 +22,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
   "status": ""
 }
 ```
+
+Set `deduplicate` to `true` for a zero-duplicate daily feed: the Actor skips recall records already returned on an earlier run (named Key-Value Store `seen-openfda`, 30-day retention) at no charge, and each saved item carries `deduplicated: true`.
 
 ## Files in this folder
 
