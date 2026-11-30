@@ -1,0 +1,32 @@
+[
+  {
+    "recordType": "form4-transaction",
+    "ticker": "AAPL",
+    "companyName": "Apple Inc.",
+    "cik": "0000320193",
+    "filingType": "4",
+    "filingDate": "2026-11-25",
+    "reportDate": "2026-11-24",
+    "accessionNumber": "0001140361-26-045775",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/320193/000114036126045775/0001140361-26-045775-index.htm",
+    "sourceUrl": "https://data.sec.gov/submissions/CIK0000320193.json",
+    "reportingOwner": "Newstead Jennifer",
+    "ownerTitle": "SVP, GC and Government Affairs",
+    "isOfficer": true,
+    "isDirector": false,
+    "transactionDate": "2026-11-24",
+    "transactionCode": "S",
+    "transactionType": "Sale",
+    "securityTitle": "Common Stock",
+    "shares": 2398,
+    "pricePerShare": 347.56,
+    "transactionValueUsd": 833448.88,
+    "sharesOwnedAfter": 22802,
+    "managerName": "",
+    "reportQuarter": "",
+    "holdingsCount": 0,
+    "totalValueUsd": 0,
+    "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/320193/000114036126045775/form4.xml",
+    "informationTableUrl": ""
+  }
+]

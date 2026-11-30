@@ -1,0 +1,22 @@
+[
+  {
+    "category": "drug",
+    "recallNumber": "D-321-2016",
+    "eventId": "72241",
+    "recallingFirm": "Kalman Health & Wellness, Inc. dba Essential Wellness Pharma",
+    "productType": "Drugs",
+    "productDescription": "Progesterone 100 mg/mL in Corn Oil Injection, 2 mL vials, Rx only, Essential Wellness PHARMACY, 4625 N. University, Peoria, IL 61614.",
+    "reasonForRecall": "Lack of Assurance of Sterility: A recall of all compounded sterile preparations within expiry is being initiated due to observations associated with poor sterile production practices resulting in a lack of sterility assurance for their finished drugs.",
+    "classification": "Class II",
+    "status": "Terminated",
+    "recallInitiationDate": "20150903",
+    "reportDate": "20151125",
+    "centerClassificationDate": "20151117",
+    "city": "Peoria",
+    "state": "IL",
+    "country": "United States",
+    "distributionPattern": "Nationwide",
+    "codeInfo": "Lot #: 072915, Exp 10/29/2015",
+    "sourceUrl": "https://api.fda.gov/drug/enforcement.json?limit=5&skip=0"
+  }
+]

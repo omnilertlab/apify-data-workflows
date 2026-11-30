@@ -1,0 +1,18 @@
+[
+  {
+    "ticker": "AAPL",
+    "companyName": "Apple Inc.",
+    "cik": "0000320193",
+    "filingType": "8-K",
+    "filingDate": "2026-11-09",
+    "reportDate": "2026-11-05",
+    "accessionNumber": "0001140361-26-042798",
+    "primaryDocument": "ef20085077_8k.htm",
+    "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+    "filingUrl": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/0001140361-26-042798-index.htm",
+    "items": "8.01,9.01",
+    "size": 1029343,
+    "isXBRL": true,
+    "sourceUrl": "https://data.sec.gov/submissions/CIK0000320193.json"
+  }
+]

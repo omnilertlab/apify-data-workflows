@@ -1,0 +1,16 @@
+{
+  "hostedUrl": "https://mcp.apify.com/?tools=omnilertlab/openfda-enforcement-recalls",
+  "hostedNote": "Hosted Apify MCP server \u2014 no install. Add this URL to your MCP client and the Actor is available as a tool (search-actors -> call-actor).",
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}

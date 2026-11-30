@@ -1,0 +1,26 @@
+[
+  {
+    "opportunityId": "364307",
+    "opportunityNumber": "DOS-MANAMA-PD-2027-001",
+    "title": "U.S. Mission to the Kingdom of Bahrain Annual Program Statement (Public Diplomacy Small Grants Program)",
+    "agency": "U.S. Mission to Bahrain",
+    "agencyCode": "DOS-BAH",
+    "topAgency": "Department of State",
+    "oppStatus": "posted",
+    "openDate": "2026-11-25",
+    "closeDate": "2027-08-15",
+    "daysUntilClose": 258,
+    "closingSoon": false,
+    "awardCeilingUsd": 80000,
+    "awardFloorUsd": 5000,
+    "eligibility": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+    "fundingInstruments": [
+      "Grant"
+    ],
+    "cfdaNumbers": [
+      "19.022",
+      "19.040"
+    ],
+    "sourceUrl": "https://www.grants.gov/search-results-detail/364307"
+  }
+]
