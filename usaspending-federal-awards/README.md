@@ -25,6 +25,8 @@ Set `deduplicate: true` to skip awards already returned on an earlier run (named
 
 **Entity matching (v0.4.0):** every item carries `recipientNameNormalized` next to the verbatim `recipientName`, so the same recipient matches across runs even when the source spells it differently (`GENERAL ELECTRIC COMPANY` → `general electric`).
 
+**New-vendor signal (v0.5.0):** every item also carries `vendorStatus` — `'new-vendor'`, `'returning-vendor'`, or `'unknown'`. A recipient absent from the Actor's 30-day recipient history (same Key-Value Store, record `recipients`) is `new-vendor`; a recipient seen on an earlier run is `returning-vendor`. Honest wording: `new-vendor` means the recipient has not appeared in any earlier run within the 30-day history window — the first run after install marks every recipient `new-vendor` (baseline run).
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).

@@ -18,6 +18,7 @@
     "transactionDate": "2026-11-24",
     "transactionCode": "S",
     "transactionType": "Sale",
+    "insiderSignal": "cluster-sell",
     "securityTitle": "Common Stock",
     "shares": 2398,
     "pricePerShare": 347.56,

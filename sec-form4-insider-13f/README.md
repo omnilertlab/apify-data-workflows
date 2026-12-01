@@ -28,6 +28,8 @@ Set `deduplicate: true` to skip filings already returned on an earlier run (name
 
 Each item also carries `companyNameNormalized` next to the verbatim `companyName`, and 13F items carry `managerNameNormalized` next to the verbatim `managerName` — lowercase, `&` → ` and `, punctuation stripped, leading `the` dropped, trailing legal suffixes (`llc`, `inc`, `corp`, …) stripped — so the same company or fund manager matches across runs (`"Apple Inc."` → `"apple"`; `"Berkshire Hathaway Inc"` → `"berkshire hathaway"`).
 
+Every item also carries `insiderSignal`, computed per ticker from the Form 4 items saved in that run for the ticker: `cluster-buy` (2+ distinct buyers, buys outweigh sales), `cluster-sell` (2+ distinct sellers, sales outweigh buys), `mixed` (buyers and sellers but no cluster), `single-buy` / `single-sell` (one insider, one direction), `neutral` (no buy/sell rows in the run's items for the ticker, e.g. only grants), `not-applicable` on 13F items. It is a per-run signal, not a full-history scan — a run returning one sale reports `single-sell` even if earlier runs saw buys.
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).

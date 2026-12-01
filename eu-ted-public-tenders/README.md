@@ -25,6 +25,8 @@ Set `deduplicate: true` to skip tenders already returned on an earlier run (name
 
 **Entity matching (v0.4.0):** every item carries `buyerNameNormalized` next to the verbatim `buyerName`, so the same buyer matches across runs even when TED spells it differently (`Siemens AG` → `siemens`; `ENEL S.p.A.` → `enel`).
 
+**Deadline urgency signal (v0.5.0):** every item carries `deadlineUrgency` — `'urgent'` (deadline 0–7 days away), `'soon'` (8–30 days), `'standard'` (more than 30 days), `'closed'` (deadline already passed), or `'unknown'` (no usable deadline). Computed from the item's `deadline` vs the run date (today, UTC) by pure date arithmetic — no extra API calls. Note `deadline` is the first of possibly several lot deadlines.
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).

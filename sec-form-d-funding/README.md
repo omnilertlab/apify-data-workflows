@@ -29,6 +29,8 @@ Set `deduplicate: true` to skip filings already returned on an earlier run (name
 
 Each item also carries `issuerNameNormalized` next to the verbatim `issuerName` — lowercase, `&` → ` and `, punctuation stripped, leading `the` dropped, trailing legal suffixes (`llc`, `inc`, `corp`, …) stripped — so the same issuer matches across runs (`"Public Impact Partners, LLC"` → `"public impact partners"`).
 
+Each item also carries `raisingHistory` — `'first-time'`, `'repeat'`, or `'unknown'`. After a filing is parsed, the Actor fetches the issuer's submissions feed (`https://data.sec.gov/submissions/CIK{cik10}.json`) and counts `filings.recent` entries whose form is `D` or `D/A` and whose accession number differs from the current filing's: one or more priors → `'repeat'`, none → `'first-time'`, feed unreadable → `'unknown'` (never guessed). One fetch per unique CIK per run; the count covers the recent EDGAR submissions feed (up to 1,000 most recent filings), so it is a signal, not a complete filing history.
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
