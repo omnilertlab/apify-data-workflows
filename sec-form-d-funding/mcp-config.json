@@ -1,16 +1,1 @@
-{
-  "hostedUrl": "https://mcp.apify.com/?tools=omnilertlab/sec-form-d-funding",
-  "hostedNote": "Hosted Apify MCP server \u2014 no install. Add this URL to your MCP client and the Actor is available as a tool (search-actors -> call-actor).",
-  "mcpServers": {
-    "apify": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/mcp-server"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
+{"hostedNote":"Hosted Apify MCP server — no install. Add this URL to your MCP client and the Actor is available as a tool. Hosted endpoint NOT yet verified end-to-end from our environment (2026-11-30: Bearer-token call returned 401 until the connector covers mcp.apify.com); the local server below is verified instead.","hostedUrl":"https://mcp.apify.com/?tools=omnilertlab/sec-form-d-funding","mcpServers":{"apify":{"args":["-y","@apify/actors-mcp-server","--tools","omnilertlab/sec-form-d-funding"],"command":"npx","env":{"APIFY_TOKEN":"YOUR_APIFY_TOKEN"}}},"verified":{"date":"2026-11-30","flow":"tools/list -> call omnilertlab--sec-form-d-funding {\"maxResults\": 3} -> get-dataset-items","log":"logs/mcp_live_test_2026-11-30.md (apify-factory workspace)","result":"Run SUCCEEDED in 2.4s, 3 funding leads; get-dataset-items returned 3 items in 0.25s. Tool call latency 7.4s wall (includes Actor run). Works while PRIVATE (owner token) — publishes 2026-12-01.","server":"@apify/actors-mcp-server 0.23.0 (local stdio)","tool":"omnilertlab--sec-form-d-funding"}}

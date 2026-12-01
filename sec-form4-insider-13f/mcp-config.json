@@ -1,16 +1,1 @@
-{
-  "hostedUrl": "https://mcp.apify.com/?tools=omnilertlab/sec-form4-insider-13f",
-  "hostedNote": "Hosted Apify MCP server \u2014 no install. Add this URL to your MCP client and the Actor is available as a tool (search-actors -> call-actor).",
-  "mcpServers": {
-    "apify": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
+{"hostedNote":"Hosted Apify MCP server — no install. Add this URL to your MCP client and the Actor is available as a tool. Hosted endpoint NOT yet verified end-to-end from our environment (2026-11-30: Bearer-token call returned 401 until the connector covers mcp.apify.com); the local server below is verified instead.","hostedUrl":"https://mcp.apify.com/?tools=omnilertlab/sec-form4-insider-13f","mcpServers":{"apify":{"args":["-y","@apify/actors-mcp-server","--tools","omnilertlab/sec-form4-insider-13f"],"command":"npx","env":{"APIFY_TOKEN":"YOUR_APIFY_TOKEN"}}},"verified":{"date":"2026-11-30","flow":"tools/list -> call omnilertlab--sec-form4-insider-13f {\"tickers\": [\"AAPL\"], \"maxResults\": 3} -> get-dataset-items","log":"logs/mcp_live_test_2026-11-30.md (apify-factory workspace)","result":"Run SUCCEEDED in 2.7s, 3 Form 4/13F signals; get-dataset-items returned 3 items in 0.25s. Tool call latency 3.5s wall (includes Actor run).","server":"@apify/actors-mcp-server 0.23.0 (local stdio)","tool":"omnilertlab--sec-form4-insider-13f"}}

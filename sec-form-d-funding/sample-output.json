@@ -27,6 +27,7 @@
     "executives": "Meir Shargal (Executive Officer); Nicole Howard (Executive Officer); Ken Floyd (Executive Officer)",
     "dateOfFirstSale": "2026-11-05",
     "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/2167390/000216739026000002/primary_doc.xml",
-    "deduplicated": false
+    "deduplicated": false,
+    "issuerNameNormalized": "public impact partners"
   }
 ]

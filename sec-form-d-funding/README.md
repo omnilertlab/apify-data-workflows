@@ -27,6 +27,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 Set `deduplicate: true` to skip filings already returned on an earlier run (named Key-Value Store `seen-form-d`, 30-day retention) — skipped filings cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
+Each item also carries `issuerNameNormalized` next to the verbatim `issuerName` — lowercase, `&` → ` and `, punctuation stripped, leading `the` dropped, trailing legal suffixes (`llc`, `inc`, `corp`, …) stripped — so the same issuer matches across runs (`"Public Impact Partners, LLC"` → `"public impact partners"`).
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).

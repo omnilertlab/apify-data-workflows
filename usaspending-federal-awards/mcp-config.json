@@ -1,16 +1,1 @@
-{
-  "hostedUrl": "https://mcp.apify.com/?tools=omnilertlab/usaspending-federal-awards",
-  "hostedNote": "Hosted Apify MCP server \u2014 no install. Add this URL to your MCP client and the Actor is available as a tool (search-actors -> call-actor).",
-  "mcpServers": {
-    "apify": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
+{"hostedNote":"Hosted Apify MCP server — no install. Add this URL to your MCP client and the Actor is available as a tool. Hosted endpoint NOT yet verified end-to-end from our environment (2026-11-30: Bearer-token call returned 401 until the connector covers mcp.apify.com); the local server below is verified instead.","hostedUrl":"https://mcp.apify.com/?tools=omnilertlab/usaspending-federal-awards","mcpServers":{"apify":{"args":["-y","@apify/actors-mcp-server","--tools","omnilertlab/usaspending-federal-awards"],"command":"npx","env":{"APIFY_TOKEN":"YOUR_APIFY_TOKEN"}}},"verified":{"date":"2026-11-30","flow":"tools/list -> call omnilertlab--usaspending-federal-awards {\"maxResults\": 3} -> get-dataset-items","log":"logs/mcp_live_test_2026-11-30.md (apify-factory workspace)","result":"Run SUCCEEDED in 2.0s, 3 federal award records; get-dataset-items returned 3 items in 0.24s. Tool call latency 6.4s wall (includes Actor run).","server":"@apify/actors-mcp-server 0.23.0 (local stdio)","tool":"omnilertlab--usaspending-federal-awards"}}

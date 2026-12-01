@@ -2,6 +2,7 @@
   {
     "awardId": "Z6D7",
     "recipientName": "GENERAL ELECTRIC COMPANY",
+    "recipientNameNormalized": "general electric",
     "awardAmount": 229377.82,
     "awardingAgency": "Department of Defense",
     "awardingSubAgency": "Defense Contract Management Agency",
