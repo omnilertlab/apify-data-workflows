@@ -23,6 +23,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 Set `deduplicate: true` to skip tenders already returned on an earlier run (named Key-Value Store `seen-eu-ted`, 30-day retention) — skipped tenders cost nothing and a daily scheduled run returns zero duplicates. Each item carries `deduplicated: true` when it passed the store check.
 
+**Entity matching (v0.4.0):** every item carries `buyerNameNormalized` next to the verbatim `buyerName`, so the same buyer matches across runs even when TED spells it differently (`Siemens AG` → `siemens`; `ENEL S.p.A.` → `enel`).
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
