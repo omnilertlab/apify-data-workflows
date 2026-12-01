@@ -16,5 +16,31 @@
     "generatedInternalId": "CONT_AWD_Z6D7_9700_SPRTA112G0006_9700",
     "sourceUrl": "https://www.usaspending.gov/award/CONT_AWD_Z6D7_9700_SPRTA112G0006_9700/",
     "deduplicated": false
+  },
+  {
+    "recordType": "run-summary",
+    "runStartedAt": "2026-12-01T17:39:44.718Z",
+    "awardType": "contracts",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-12-01",
+    "itemsSaved": 5,
+    "itemsSkippedDedup": 0,
+    "chargeLimitReached": false,
+    "countsByVendorStatus": {
+      "new-vendor": 4,
+      "returning-vendor": 1,
+      "unknown": 0
+    },
+    "countsByAwardType": {
+      "": 5
+    },
+    "topRecipients": [
+      { "name": "hamilton sundstrand", "count": 2 },
+      { "name": "general electric", "count": 1 },
+      { "name": "lockheed martin", "count": 1 },
+      { "name": "vertex aerospace", "count": 1 }
+    ],
+    "totalObligatedUsd": 37340263.81,
+    "newestAwardDate": ""
   }
 ]

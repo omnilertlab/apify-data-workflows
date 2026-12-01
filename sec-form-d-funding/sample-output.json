@@ -30,5 +30,34 @@
     "deduplicated": false,
     "issuerNameNormalized": "public impact partners",
     "raisingHistory": "first-time"
+  },
+  {
+    "recordType": "run-summary",
+    "runStartedAt": "2026-12-01T17:39:20.178Z",
+    "windowStart": "2026-11-01",
+    "windowEnd": "2026-12-01",
+    "itemsSaved": 5,
+    "itemsSkippedDedup": 0,
+    "hitsExamined": 5,
+    "chargeLimitReached": false,
+    "countsByRaisingHistory": {
+      "first-time": 5,
+      "repeat": 0,
+      "unknown": 0
+    },
+    "countsByIndustryGroup": {
+      "Pooled Investment Fund": 3,
+      "Other": 1,
+      "Other Real Estate": 1
+    },
+    "topIssuers": [
+      { "name": "adar1 ventures i", "count": 1 },
+      { "name": "brandon hospitality investments", "count": 1 },
+      { "name": "clema", "count": 1 },
+      { "name": "niya partners radiant", "count": 1 },
+      { "name": "rock yard spv vi 2026", "count": 1 }
+    ],
+    "totalAmountSoldUsd": 74239000,
+    "newestFilingDate": "2026-12-01"
   }
 ]

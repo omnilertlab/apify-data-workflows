@@ -31,6 +31,8 @@ Each item also carries `issuerNameNormalized` next to the verbatim `issuerName` 
 
 Each item also carries `raisingHistory` — `'first-time'`, `'repeat'`, or `'unknown'`. After a filing is parsed, the Actor fetches the issuer's submissions feed (`https://data.sec.gov/submissions/CIK{cik10}.json`) and counts `filings.recent` entries whose form is `D` or `D/A` and whose accession number differs from the current filing's: one or more priors → `'repeat'`, none → `'first-time'`, feed unreadable → `'unknown'` (never guessed). One fetch per unique CIK per run; the count covers the recent EDGAR submissions feed (up to 1,000 most recent filings), so it is a signal, not a complete filing history.
 
+Every run also ends with one compact `run-summary` record (`recordType: 'run-summary'`) as the last dataset item — `runStartedAt`, `windowStart`/`windowEnd`, `itemsSaved`, `itemsSkippedDedup`, `hitsExamined`, `chargeLimitReached`, `countsByRaisingHistory`, `countsByIndustryGroup` (top 5), `topIssuers` (top 5, `{name, count}`), `totalAmountSoldUsd`, `newestFilingDate` — computed from that run's saved items only. It is pushed without an event name, so it is never charged and never counts toward `maxResults`. Filter on `recordType = "run-summary"` in n8n / Make to alert on a run without parsing the full dataset.
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).

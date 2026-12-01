@@ -30,6 +30,8 @@ Each item also carries `companyNameNormalized` next to the verbatim `companyName
 
 Every item also carries `insiderSignal`, computed per ticker from the Form 4 items saved in that run for the ticker: `cluster-buy` (2+ distinct buyers, buys outweigh sales), `cluster-sell` (2+ distinct sellers, sales outweigh buys), `mixed` (buyers and sellers but no cluster), `single-buy` / `single-sell` (one insider, one direction), `neutral` (no buy/sell rows in the run's items for the ticker, e.g. only grants), `not-applicable` on 13F items. It is a per-run signal, not a full-history scan — a run returning one sale reports `single-sell` even if earlier runs saw buys.
 
+Every run also appends one `run-summary` record (`recordType: "run-summary"`) as the **last** dataset item — per-signal and per-ticker counts, buy/sell totals, newest filing date — so n8n / Make / webhook users can alert without parsing the full dataset. It is never charged, does not count toward `maxResults`, is not deduplicated, and is emitted on success, 0-item, and charge-cap runs alike (never on invalid input). Take the last dataset item and branch on `recordType == "run-summary"`.
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).

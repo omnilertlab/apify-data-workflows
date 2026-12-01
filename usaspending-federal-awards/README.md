@@ -27,6 +27,8 @@ Set `deduplicate: true` to skip awards already returned on an earlier run (named
 
 **New-vendor signal (v0.5.0):** every item also carries `vendorStatus` — `'new-vendor'`, `'returning-vendor'`, or `'unknown'`. A recipient absent from the Actor's 30-day recipient history (same Key-Value Store, record `recipients`) is `new-vendor`; a recipient seen on an earlier run is `returning-vendor`. Honest wording: `new-vendor` means the recipient has not appeared in any earlier run within the 30-day history window — the first run after install marks every recipient `new-vendor` (baseline run).
 
+**Run summary record (v0.6.0):** every run ends with one compact `run-summary` record as the last dataset item (`recordType: 'run-summary'`, see the second object in `sample-output.json`), so n8n/Make/webhook users can alert without parsing the full dataset. It is pushed with no event name, so it is never charged; it does not count toward `maxResults`, is never deduplicated, and never enters the dedup Key-Value Store. Fields: `runStartedAt`, `awardType`, `windowStart` / `windowEnd`, `itemsSaved`, `itemsSkippedDedup`, `chargeLimitReached`, `countsByVendorStatus`, `countsByAwardType` (top 5), `topRecipients` (top 5 `{name, count}`), `totalObligatedUsd`, `newestAwardDate` — all computed from that run's saved items only.
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
