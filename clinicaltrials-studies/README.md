@@ -1,4 +1,4 @@
-# ClinicalTrials.gov Study & Sponsor Tracker
+# Clinical Trials Studies & Recruiting Monitor
 
 Fetch public clinical trial studies — NCT id, title, sponsor, phase, status, dates, conditions, locations — from the official public government API (clinicaltrials.gov). No key, no login, HTTP/JSON only, 256 MB. One result-item event ($0.002) per validated study saved.
 

@@ -1,4 +1,4 @@
-# EU TED Public Tenders
+# EU Public Tenders & Contract Awards Monitor
 
 Fetch EU public procurement notices — calls for tender and contract awards, buyer, deadline, estimated value — from the official public government API (api.ted.europa.eu). No key, no login, HTTP/JSON only, 256 MB. One result-item event ($0.002) per validated notice saved.
 

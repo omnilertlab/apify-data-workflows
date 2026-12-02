@@ -1,4 +1,4 @@
-# US Federal Register Rulemaking Tracker
+# Federal Register Rules & Notices Monitor
 
 Track public US federal rulemaking — rules, proposed rules, notices and presidential documents — direct from the official public government API (federalregister.gov). No key, no login, no paywall — HTTP/JSON only, 256 MB RAM. One result-item event ($0.002) is charged per validated document saved.
 

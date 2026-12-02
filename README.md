@@ -15,12 +15,12 @@ per-result fee. You only pay for validated results.
 | Actor | Price | Workflows & starters |
 |---|---|---|
 | [SEC EDGAR Filings & 8-K Signals](https://apify.com/omnilertlab/sec-edgar-filings) | $0.002 per item | [sec-edgar-filings](sec-edgar-filings/) |
-| [OpenFDA Recalls & Enforcement](https://apify.com/omnilertlab/openfda-enforcement-recalls) | $0.002 per item | [openfda-enforcement-recalls](openfda-enforcement-recalls/) |
+| [FDA Enforcement Recalls — Drug, Food & Device Monitor](https://apify.com/omnilertlab/openfda-enforcement-recalls) | $0.002 per item | [openfda-enforcement-recalls](openfda-enforcement-recalls/) |
 | [US Federal Spending & Contract Awards](https://apify.com/omnilertlab/usaspending-federal-awards) | $0.002 per item | [usaspending-federal-awards](usaspending-federal-awards/) |
-| [ClinicalTrials.gov Study & Sponsor Tracker](https://apify.com/omnilertlab/clinicaltrials-studies) | $0.002 per item | [clinicaltrials-studies](clinicaltrials-studies/) |
+| [Clinical Trials Studies & Recruiting Monitor](https://apify.com/omnilertlab/clinicaltrials-studies) | $0.002 per item | [clinicaltrials-studies](clinicaltrials-studies/) |
 | [SEC Form 4 Insider Trades & 13F Holdings](https://apify.com/omnilertlab/sec-form4-insider-13f) | $0.002 per item | [sec-form4-insider-13f](sec-form4-insider-13f/) |
-| [US Federal Register Rulemaking Tracker](https://apify.com/omnilertlab/federal-register-rulemaking) | $0.002 per item | [federal-register-rulemaking](federal-register-rulemaking/) |
-| [EU TED Public Tenders](https://apify.com/omnilertlab/eu-ted-public-tenders) | $0.002 per item | [eu-ted-public-tenders](eu-ted-public-tenders/) |
+| [Federal Register Rules & Notices Monitor](https://apify.com/omnilertlab/federal-register-rulemaking) | $0.002 per item | [federal-register-rulemaking](federal-register-rulemaking/) |
+| [EU Public Tenders & Contract Awards Monitor](https://apify.com/omnilertlab/eu-ted-public-tenders) | $0.002 per item | [eu-ted-public-tenders](eu-ted-public-tenders/) |
 | [SEC Form D Funding Leads](https://apify.com/omnilertlab/sec-form-d-funding) | $0.002 per item | [sec-form-d-funding](sec-form-d-funding/) |
 | [Grants.gov Grant Opportunities](https://apify.com/omnilertlab/grants-gov-opportunities) | $0.001 per item | [grants-gov-opportunities](grants-gov-opportunities/) |
 

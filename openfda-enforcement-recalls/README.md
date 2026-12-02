@@ -1,4 +1,4 @@
-# OpenFDA Recalls & Enforcement
+# FDA Enforcement Recalls — Drug, Food & Device Monitor
 
 Fetch public FDA enforcement (recall) records for drugs, food, and devices, direct from the official public government API (api.fda.gov). No API key, no login, no paywall — HTTP/JSON only, 256 MB RAM. One result-item event ($0.002) is charged per validated recall saved.
 
