@@ -27,6 +27,8 @@ Set `deduplicate: true` to skip tenders already returned on an earlier run (name
 
 **Deadline urgency signal (v0.5.0):** every item carries `deadlineUrgency` — `'urgent'` (deadline 0–7 days away), `'soon'` (8–30 days), `'standard'` (more than 30 days), `'closed'` (deadline already passed), or `'unknown'` (no usable deadline). Computed from the item's `deadline` vs the run date (today, UTC) by pure date arithmetic — no extra API calls. Note `deadline` is the first of possibly several lot deadlines.
 
+**Run summary (v0.6.0):** every run also writes one compact `run-summary` record (`recordType: 'run-summary'`) to the Actor's default Key-Value Store under key `RUN_SUMMARY` — `runStartedAt`, `query`, `itemsSaved`, `itemsSkippedDedup`, `hitsExamined`, `chargeLimitReached`, `countsByDeadlineUrgency`, `countsByNoticeType` (top 5), `topBuyers` (top 5, `{name, count}`), `totalEstimatedValue`, `newestPublicationDate` — computed from that run's saved items only. Fetch it via `GET /v2/key-value-stores/{defaultKeyValueStoreId}/records/RUN_SUMMARY`, or with the Apify Client `client.key_value_store(storeId).get_record('RUN_SUMMARY')`, or the MCP `get-key-value-store-record` tool with key `RUN_SUMMARY`. The dataset holds only uniform tender-notice rows by default; only with input `includeSummaryInDataset: true` is the summary also appended as the last dataset item (never charged, never counts toward `maxResults`).
+
 ## Files in this folder
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
