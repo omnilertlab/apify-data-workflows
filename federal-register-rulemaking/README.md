@@ -30,6 +30,18 @@ Set `deduplicate` to `true` for a zero-duplicate daily feed: documents already r
 
 `n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `type == "Rule"` documents (final rules), and posts one Slack message per day listing them (document number, title, agency, publication date, link). Zero new rules posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
 
+## Plug-and-play
+
+Copy, paste, run — 5 Federal Register documents about artificial intelligence. The Store page carries the same section (v0.2.2+).
+
+```json
+{"searchTerm": "artificial intelligence", "documentType": "any", "maxResults": 5}
+```
+
+- **Python / Node.js:** `starter.py` / `starter.js` in this folder (set `APIFY_TOKEN`, run the file).
+- **cURL:** `POST https://api.apify.com/v2/acts/omnilertlab~federal-register-rulemaking/run-sync-get-dataset-items?token=<redacted>` with the input above.
+- **MCP:** hosted `https://mcp.apify.com/?tools=omnilertlab/federal-register-rulemaking`, or the local server in `mcp-config.json`.
+
 ## Files in this folder
 
 - `n8n-workflow-alert.json` — import into n8n: daily 08:30 new-rules Slack alert (see above).

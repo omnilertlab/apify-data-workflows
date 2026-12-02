@@ -37,6 +37,18 @@ Set `deduplicate: true` to skip tenders already returned on an earlier run (name
 
 `n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `deadlineUrgency == "urgent"` tenders, and posts one Slack message per day listing them (title, buyer, deadline, source link). Zero urgent tenders posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
 
+## Plug-and-play
+
+Copy, paste, run — 5 software tenders. The Store page carries the same section (v0.6.1+).
+
+```json
+{"searchTerm": "software", "noticeType": "any", "maxResults": 5}
+```
+
+- **Python / Node.js:** `starter.py` / `starter.js` in this folder (set `APIFY_TOKEN`, run the file).
+- **cURL:** `POST https://api.apify.com/v2/acts/omnilertlab~eu-ted-public-tenders/run-sync-get-dataset-items?token=<redacted>` with the input above.
+- **MCP:** hosted `https://mcp.apify.com/?tools=omnilertlab/eu-ted-public-tenders`, or the local server in `mcp-config.json`.
+
 ## Files in this folder
 
 - `n8n-workflow-alert.json` — import into n8n: daily 08:30 urgent-tender Slack alert (see above).
