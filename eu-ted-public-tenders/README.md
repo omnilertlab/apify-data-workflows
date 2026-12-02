@@ -29,7 +29,18 @@ Set `deduplicate: true` to skip tenders already returned on an earlier run (name
 
 **Run summary (v0.6.0):** every run also writes one compact `run-summary` record (`recordType: 'run-summary'`) to the Actor's default Key-Value Store under key `RUN_SUMMARY` — `runStartedAt`, `query`, `itemsSaved`, `itemsSkippedDedup`, `hitsExamined`, `chargeLimitReached`, `countsByDeadlineUrgency`, `countsByNoticeType` (top 5), `topBuyers` (top 5, `{name, count}`), `totalEstimatedValue`, `newestPublicationDate` — computed from that run's saved items only. Fetch it via `GET /v2/key-value-stores/{defaultKeyValueStoreId}/records/RUN_SUMMARY`, or with the Apify Client `client.key_value_store(storeId).get_record('RUN_SUMMARY')`, or the MCP `get-key-value-store-record` tool with key `RUN_SUMMARY`. The dataset holds only uniform tender-notice rows by default; only with input `includeSummaryInDataset: true` is the summary also appended as the last dataset item (never charged, never counts toward `maxResults`).
 
+## Sample dataset
+
+`sample-dataset.json` holds 5 real tender notices from live run `cL2goj5F1OtRgCV0d` (2026-12-02, default input, `searchTerm: "software"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. This sample holds 3 `unknown` + 2 `standard` urgencies and no `urgent` item, so the alert filter matches nothing on it — on live runs it fires only for tenders closing within 7 days.
+
+## Alert workflow
+
+`n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `deadlineUrgency == "urgent"` tenders, and posts one Slack message per day listing them (title, buyer, deadline, source link). Zero urgent tenders posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
+
 ## Files in this folder
+
+- `n8n-workflow-alert.json` — import into n8n: daily 08:30 urgent-tender Slack alert (see above).
+- `sample-dataset.json` — 5 real tender notices from live run `cL2goj5F1OtRgCV0d` (2026-12-02).
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.

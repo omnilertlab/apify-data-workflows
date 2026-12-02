@@ -34,6 +34,21 @@ per-result fee. You only pay for validated results.
 3. Activate the workflow — it runs the Actor daily at 09:00 and fetches the
    results from the run's dataset.
 
+### n8n (alerts) + sample datasets
+
+Four Actors also ship a second template, `<actor>/n8n-workflow-alert.json`,
+which runs daily at 08:30, keeps only the high-value items, and posts one
+Slack message (zero matches posts nothing):
+
+- EU TED — only `deadlineUrgency == "urgent"` tenders (closing within 7 days).
+- OpenFDA — only `classification == "Class I"` recalls.
+- ClinicalTrials — only `overallStatus == "RECRUITING"` studies.
+- Federal Register — only final rules (`type == "Rule"`).
+
+Each of those four folders also holds `sample-dataset.json` — 5 real items
+from a verified live run (run id in the Actor's README) — so you can test a
+parser or the alert filter without spending a run.
+
 ### MCP (AI agents)
 
 Add the Actor's hosted MCP URL from `<actor>/mcp-config.json` to your MCP

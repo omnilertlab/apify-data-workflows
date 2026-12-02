@@ -22,7 +22,18 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 Set `deduplicate` to `true` to skip studies already returned on an earlier run (named Key-Value Store `seen-clinicaltrials`, 30-day retention) — skipped studies cost nothing, and each saved item carries `deduplicated: true`.
 
+## Sample dataset
+
+`sample-dataset.json` holds 5 real studies from live run `xJx8skPEVa4kgKlia` (2026-12-02, default input, `queryTerm: "diabetes"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. 1 of the 5 studies is `RECRUITING`, so the alert filter fires once on this sample.
+
+## Alert workflow
+
+`n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `overallStatus == "RECRUITING"` studies, and posts one Slack message per day listing them (NCT id, title, sponsor, conditions, link). Zero recruiting studies posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
+
 ## Files in this folder
+
+- `n8n-workflow-alert.json` — import into n8n: daily 08:30 recruiting-trials Slack alert (see above).
+- `sample-dataset.json` — 5 real studies from live run `xJx8skPEVa4kgKlia` (2026-12-02).
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.
