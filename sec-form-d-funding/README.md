@@ -35,6 +35,9 @@ Every run also writes one compact `run-summary` record (`recordType: 'run-summar
 
 ## Files in this folder
 
+- `GUIDE-find-funded-startups.md` — problem-first guide: the B2B job (find newly funded US startups to pitch this week), the exact daily-monitor input, what each signal field means, and a worked example from the real 2026-12-01 run.
+- `n8n-workflow-alert.json` — import into n8n: runs the Actor daily at 08:30 with `onlyNew` + `deduplicate` + `minAmountSoldUsd: 1000000`, keeps only `raisingHistory === "first-time"` rows with $1M+ sold, and posts one Slack alert. Zero matches posts nothing. Set `APIFY_TOKEN` and replace the placeholder Slack webhook URL first.
+- `sample-dataset.json` / `sample-dataset.csv` — 5 real funding leads from live cloud run `wGycOL9cCQ6x9GcMK` (2026-12-01), $9,582,516 total sold, all first-time. Same rows in both files.
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.
 - `starter.py` — Python starter using `apify-client`. Set `APIFY_TOKEN` and run `python starter.py`.
