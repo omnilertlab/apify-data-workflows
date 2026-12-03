@@ -1,0 +1,232 @@
+{
+  "name": "Insider Cluster Signals — Slack Alert — Apify",
+  "nodes": [
+    {
+      "id": "schedule-trigger",
+      "name": "Daily 08:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "run-actor",
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/omnilertlab/sec-form4-insider-13f/runs?waitForFinish=120",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"runInput\": {\"tickers\": [\"AAPL\", \"MSFT\", \"NVDA\", \"AMZN\", \"META\"], \"includeForm4\": true, \"include13F\": false, \"onlyNew\": true, \"sinceDays\": 7, \"deduplicate\": true, \"maxResults\": 25, \"startDate\": \"\", \"endDate\": \"\", \"includeSummaryInDataset\": false}}"
+      }
+    },
+    {
+      "id": "get-results",
+      "name": "Get results",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.data.defaultDatasetId }}/items?limit=100",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "filter-items",
+      "name": "Filter high-value items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all().map(i => i.json);\nconst kept = items.filter(it => it.insiderSignal === 'cluster-buy' || it.insiderSignal === 'cluster-sell');\nif (kept.length === 0) return [{ json: { text: '' } }];\nconst lines = kept.map(it => '• ' + (it.ticker || '') + ' ' + (it.companyName || '') + ' — ' + (it.reportingOwner || '') + ' (' + (it.ownerTitle || (it.isDirector ? 'Director' : 'Insider')) + ') ' + (it.transactionType || '') + ' ' + (it.shares || 0).toLocaleString('en-US') + ' shares @ $' + (it.pricePerShare || 0) + ' = $' + (it.transactionValueUsd || 0).toLocaleString('en-US') + ' [' + (it.insiderSignal || '') + ']' + ' | traded ' + (it.transactionDate || '') + ' | ' + (it.filingUrl || ''));\nconst header = '🚨 ' + kept.length + ' insider cluster signal(s) — 2+ insiders trading together';\nreturn [{ json: { text: header + '\\n' + lines.join('\\n') } }];"
+      }
+    },
+    {
+      "id": "has-alert",
+      "name": "Anything to alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "non-empty",
+              "leftValue": "={{ $json.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "name": "filter.operator.string"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "send-slack",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}"
+      }
+    },
+    {
+      "id": "note-setup",
+      "name": "Set token + webhook first",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1340,
+        480
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "note",
+              "name": "note",
+              "type": "string",
+              "value": "Set the APIFY_TOKEN environment variable (or an n8n HTTP Header Auth credential) and replace https://hooks.slack.com/services/YOUR/WEBHOOK/URL with your Slack incoming-webhook URL before activating. The filter keeps only cluster signals only (2+ distinct insiders trading the same ticker in the same direction in the last 7 days, deduped); edit the 'Filter high-value items' node to change it. Zero matches posts nothing. Never commit a token or webhook URL."
+            }
+          ],
+          "options": {}
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 08:30": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Get results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get results": {
+      "main": [
+        [
+          {
+            "node": "Filter high-value items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter high-value items": {
+      "main": [
+        [
+          {
+            "node": "Anything to alert?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to alert?": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set token + webhook first",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
