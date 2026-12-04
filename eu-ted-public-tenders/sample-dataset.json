@@ -1,96 +1,103 @@
 [
   {
-    "noticeId": "839126-2026",
-    "title": "Italy – Helpdesk and support services – PROCEDURA APERTA TELEMATICA, AI SENSI DELL’ART. 71 DEL D.LGS. N. 36/2023, FINALIZZATA ALLA STIPULA DI UN CONTRATTO DI APPALTO PER L’AFFIDAMENTO DEL SERVIZIO DI HELP DESK INFORMATICO, SERVIZIO DI GOVERNANCE IBRIDA E SICUREZZA MULTI-LAYER: GESTIONE, MONITORAGGIO E IMPLEMENTAZIONE DI ACTIVE DIRECTORY, INFRASTRUTTURA AZURE E POLICY DI SICUREZZA FORTINET, ASSISTENZA SOFTWARE E HARDWARE",
-    "buyerName": "CITTALIA - Fondazione dell’ANCI sulle politiche sociali per l’accoglienza, l’integrazione e la cittadinanza",
-    "buyerNameNormalized": "cittalia fondazione dell anci sulle politiche sociali per l accoglienza l integrazione e la cittadinanza",
-    "buyerCountry": "ITA",
+    "noticeId": "846743-2026",
+    "title": "Norway – Networks – Network equipment with licences",
+    "buyerName": "Innlandet fylkeskommune",
+    "buyerNameNormalized": "innlandet fylkeskommune",
+    "buyerCountry": "NOR",
     "noticeType": "cn-standard",
-    "publicationDate": "2026-12-02",
-    "deadline": "2027-01-22",
+    "publicationDate": "2026-12-04",
+    "deadline": "2027-01-15",
     "deadlineUrgency": "standard",
     "estimatedValue": null,
     "cpvCodes": [
-      "72253000"
+      "32400000",
+      "32581000",
+      "32424000",
+      "48210000",
+      "32422000"
     ],
-    "sourceUrl": "https://ted.europa.eu/en/notice/839126-2026",
-    "documentUrl": "https://ted.europa.eu/en/notice/839126-2026/xml",
+    "sourceUrl": "https://ted.europa.eu/en/notice/846743-2026",
+    "documentUrl": "https://ted.europa.eu/en/notice/846743-2026/xml",
     "deduplicated": false
   },
   {
-    "noticeId": "839121-2026",
-    "title": "Italy – Computer network services – MANUTENZIONE PREVENTIVA, ORDINARIA, CORRETTIVA ED ADEGUATIVA DELL'INFRASTRUTTURA TECNICA DEGLI APPARATI HARDWARE E SOFTWARE DELLA RETE DEL CENTRO AGROALIMENTARE ROMA E DEL RELATIVO PRESIDIO ED HELP DESK",
-    "buyerName": "C.A.R. S.C.P.A. CENTRO AGROALIMENTARE ROMA",
-    "buyerNameNormalized": "car scpa centro agroalimentare roma",
-    "buyerCountry": "ITA",
-    "noticeType": "can-standard",
-    "publicationDate": "2026-12-02",
-    "deadline": "",
-    "deadlineUrgency": "unknown",
-    "estimatedValue": null,
-    "cpvCodes": [
-      "72700000"
-    ],
-    "sourceUrl": "https://ted.europa.eu/en/notice/839121-2026",
-    "documentUrl": "https://ted.europa.eu/en/notice/839121-2026/xml",
-    "deduplicated": false
-  },
-  {
-    "noticeId": "839103-2026",
-    "title": "Austria – IT services: consulting, software development, Internet and support – Abruf aus Rahmenvereinbarung \"DAB 4.0 Plattform\"",
-    "buyerName": "..; ÖBB-Business Competence Center GmbH",
-    "buyerNameNormalized": "bb business competence center",
-    "buyerCountry": "AUT",
-    "noticeType": "can-standard",
-    "publicationDate": "2026-12-02",
-    "deadline": "",
-    "deadlineUrgency": "unknown",
-    "estimatedValue": null,
-    "cpvCodes": [
-      "72000000"
-    ],
-    "sourceUrl": "https://ted.europa.eu/en/notice/839103-2026",
-    "documentUrl": "https://ted.europa.eu/en/notice/839103-2026/xml",
-    "deduplicated": false
-  },
-  {
-    "noticeId": "839085-2026",
-    "title": "Latvia – Software package and information systems – Par vispārīgās vienošanās noslēgšanu par programmatūras licenču piegādēm Liepājas valstspilsētas pašvaldības iestāžu un aģentūru vajadzībām",
-    "buyerName": "Liepājas valstspilsētas pašvaldība; Liepājas Centrālā administrācija; Liepājas valstspilsētas pašvaldības aģentūra \"Liepājas Sabiedriskais transports\"; Liepājas Kapsētu pārvalde; Liepājas pašvaldības policija; Liepājas bāriņtiesa; Liepājas Sporta pārvalde; Liepājas Kultūras pārvalde; Liepājas Sociālais dienests; Liepājas Nekustamā īpašuma pārvalde; Liepājas būvvalde; Liepājas Komunālā pārvalde; Liepājas Dzimtsarakstu nodaļa; Liepājas Izglītības pārvalde; Liepājas valstspilsētas pašvaldības aģentūra Liepājas Nodarbinātības projekti",
-    "buyerNameNormalized": "liep jas valstspils tas pa vald ba liep jas centr l administr cija liep jas valstspils tas pa vald bas a ent ra liep jas sabiedriskais transports liep jas kaps tu p rvalde liep jas pa vald bas policija liep jas b ri tiesa liep jas sporta p rvalde liep jas kult ras p rvalde liep jas soci lais dienests liep jas nekustam pa uma p rvalde liep jas b vvalde liep jas komun l p rvalde liep jas dzimtsarakstu noda a liep jas izgl t bas p rvalde liep jas valstspils tas pa vald bas a ent ra liep jas nodarbin t bas projekti",
-    "buyerCountry": "LVA",
+    "noticeId": "846739-2026",
+    "title": "Germany – Software package and information systems – ITDZ Berlin: OV RV Datenschleuse",
+    "buyerName": "IT-Dienstleistungszentrum Berlin (AöR)",
+    "buyerNameNormalized": "it dienstleistungszentrum berlin a r",
+    "buyerCountry": "DEU",
     "noticeType": "cn-standard",
-    "publicationDate": "2026-12-02",
-    "deadline": "2027-01-06",
+    "publicationDate": "2026-12-04",
+    "deadline": "2026-12-21",
+    "deadlineUrgency": "soon",
+    "estimatedValue": null,
+    "cpvCodes": [
+      "48000000",
+      "48732000",
+      "72318000"
+    ],
+    "sourceUrl": "https://ted.europa.eu/en/notice/846739-2026",
+    "documentUrl": "https://ted.europa.eu/en/notice/846739-2026/xml",
+    "deduplicated": false
+  },
+  {
+    "noticeId": "846738-2026",
+    "title": "Germany – Engineering services – Neubau des Feuerwehrgerätehauses in Ober-Hilbersheim, Los 2: TGA-Elektro",
+    "buyerName": "Verbandsgemeinde Gau-Algesheim",
+    "buyerNameNormalized": "verbandsgemeinde gau algesheim",
+    "buyerCountry": "DEU",
+    "noticeType": "cn-standard",
+    "publicationDate": "2026-12-04",
+    "deadline": "",
+    "deadlineUrgency": "unknown",
+    "estimatedValue": null,
+    "cpvCodes": [
+      "71300000",
+      "71321000",
+      "71520000",
+      "71521000",
+      "71314100"
+    ],
+    "sourceUrl": "https://ted.europa.eu/en/notice/846738-2026",
+    "documentUrl": "https://ted.europa.eu/en/notice/846738-2026/xml",
+    "deduplicated": false
+  },
+  {
+    "noticeId": "846731-2026",
+    "title": "Estonia – Software programming and consultancy services – Tervikliku e-kursuse loomise tarkvara litsentsid ja kasutajatugi",
+    "buyerName": "Haridus- ja Noorteamet",
+    "buyerNameNormalized": "haridus ja noorteamet",
+    "buyerCountry": "EST",
+    "noticeType": "cn-standard",
+    "publicationDate": "2026-12-04",
+    "deadline": "2026-12-14",
+    "deadlineUrgency": "soon",
+    "estimatedValue": null,
+    "cpvCodes": [
+      "72200000"
+    ],
+    "sourceUrl": "https://ted.europa.eu/en/notice/846731-2026",
+    "documentUrl": "https://ted.europa.eu/en/notice/846731-2026/xml",
+    "deduplicated": false
+  },
+  {
+    "noticeId": "846725-2026",
+    "title": "France – Software supply services – Marché de conception et d'exploitation de questionnaires digitaux relatifs aux savoir-être professionnels",
+    "buyerName": "FRANCE TRAVAIL - DG",
+    "buyerNameNormalized": "france travail dg",
+    "buyerCountry": "FRA",
+    "noticeType": "cn-standard",
+    "publicationDate": "2026-12-04",
+    "deadline": "2027-01-13",
     "deadlineUrgency": "standard",
     "estimatedValue": null,
     "cpvCodes": [
-      "48000000"
+      "72268000",
+      "79414000"
     ],
-    "sourceUrl": "https://ted.europa.eu/en/notice/839085-2026",
-    "documentUrl": "https://ted.europa.eu/en/notice/839085-2026/xml",
-    "deduplicated": false
-  },
-  {
-    "noticeId": "839075-2026",
-    "title": "Ireland – IT services: consulting, software development, Internet and support – Grant Management System for Culture Ireland",
-    "buyerName": "Department of Culture Communications Sport",
-    "buyerNameNormalized": "department of culture communications sport",
-    "buyerCountry": "IRL",
-    "noticeType": "can-standard",
-    "publicationDate": "2026-12-02",
-    "deadline": "",
-    "deadlineUrgency": "unknown",
-    "estimatedValue": null,
-    "cpvCodes": [
-      "72000000",
-      "48900000",
-      "48219300",
-      "48422000",
-      "48517000"
-    ],
-    "sourceUrl": "https://ted.europa.eu/en/notice/839075-2026",
-    "documentUrl": "https://ted.europa.eu/en/notice/839075-2026/xml",
+    "sourceUrl": "https://ted.europa.eu/en/notice/846725-2026",
+    "documentUrl": "https://ted.europa.eu/en/notice/846725-2026/xml",
     "deduplicated": false
   }
 ]

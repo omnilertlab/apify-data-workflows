@@ -31,11 +31,11 @@ Set `deduplicate: true` to skip tenders already returned on an earlier run (name
 
 ## Sample dataset
 
-`sample-dataset.json` holds 5 real tender notices from live run `cL2goj5F1OtRgCV0d` (2026-12-02, default input, `searchTerm: "software"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. This sample holds 3 `unknown` + 2 `standard` urgencies and no `urgent` item, so the alert filter matches nothing on it — on live runs it fires only for tenders closing within 7 days.
+`sample-dataset.json` holds 5 real tender notices from live run `hBDMD9Nt4grG4heQ8` (2026-12-04, monitor input: `searchTerm: "software"`, `noticeType: "competition"`, `onlyNew`, `sinceDays: 7`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. This sample holds 2 `soon` + 2 `standard` + 1 `unknown` urgencies, so the alert filter keeps the 2 `soon` tenders (ITDZ Berlin, deadline 2026-12-21; Haridus- ja Noorteamet, deadline 2026-12-14). `sample-dataset.csv` holds the same 5 rows. See `GUIDE-closing-soon-eu-tenders.md` for the full worked example.
 
 ## Alert workflow
 
-`n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `deadlineUrgency == "urgent"` tenders, and posts one Slack message per day listing them (title, buyer, deadline, source link). Zero urgent tenders posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
+`n8n-workflow-alert.json` runs the Actor daily at 08:30 with the monitor input (`competition`, `onlyNew`, `deduplicate`, `maxResults: 25`), keeps only `deadlineUrgency == "urgent"` **or** `"soon"` tenders (closing within 30 days), and posts one Slack message per day listing them (title, buyer, deadline, source link). Zero matches posts nothing. An urgent-only filter posts nothing on most mornings and fires too late to prepare a bid — that is why this workflow also alerts on `soon`. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
 
 ## Plug-and-play
 
@@ -51,8 +51,9 @@ Copy, paste, run — 5 software tenders. The Store page carries the same section
 
 ## Files in this folder
 
-- `n8n-workflow-alert.json` — import into n8n: daily 08:30 urgent-tender Slack alert (see above).
-- `sample-dataset.json` — 5 real tender notices from live run `cL2goj5F1OtRgCV0d` (2026-12-02).
+- `GUIDE-closing-soon-eu-tenders.md` — problem-first guide: the B2B job (find EU calls for tender closing soon), the exact daily-monitor input, what each signal field means, and a worked example from the real 2026-12-04 run.
+- `n8n-workflow-alert.json` — import into n8n: daily 08:30 closing-soon Slack alert (see above).
+- `sample-dataset.json` / `sample-dataset.csv` — 5 real tender notices from live run `hBDMD9Nt4grG4heQ8` (2026-12-04), 2 `soon` + 2 `standard` + 1 `unknown`. Same rows in both files.
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.
