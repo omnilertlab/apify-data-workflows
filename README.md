@@ -10,18 +10,34 @@ per-result fee. You only pay for validated results.
 > links below are plain links for now. They will be updated with the referral
 > URL once the application is approved.
 
+## Start with the job, not the Actor
+
+Each guide below starts from a real B2B job, gives the exact daily-monitor
+input to run, explains the signal field that does the filtering, and works
+through a real example from a verified live run. Every guide ships with a
+ready-to-import n8n alert workflow (daily 08:30, Slack, zero matches posts
+nothing) and a real sample dataset — 5 items from a live run, nothing
+fabricated — so you can test the filter before spending a run.
+
+| The job | Guide | Alert keeps only | Sample data |
+|---|---|---|---|
+| Find newly funded US startups to pitch this week | [Find newly funded US startups](sec-form-d-funding/GUIDE-find-funded-startups.md) | First-time raises of $1M+ (`raisingHistory == "first-time"`) | [JSON](sec-form-d-funding/sample-dataset.json) · [CSV](sec-form-d-funding/sample-dataset.csv) |
+| Spot insider buying/selling clusters on your watchlist | [Spot insider clusters](sec-form4-insider-13f/GUIDE-insider-cluster-signals.md) | Cluster buys/sells (`insiderSignal == "cluster-buy"` / `"cluster-sell"`) | [JSON](sec-form4-insider-13f/sample-dataset.json) · [CSV](sec-form4-insider-13f/sample-dataset.csv) |
+| Find companies that just won their first federal contract | [Find first-time federal vendors](usaspending-federal-awards/GUIDE-new-vendor-awards.md) | New vendors (`vendorStatus == "new-vendor"`) | [JSON](usaspending-federal-awards/sample-dataset.json) · [CSV](usaspending-federal-awards/sample-dataset.csv) |
+| Find EU tenders closing soon — before the deadline passes | [Find EU tenders closing soon](eu-ted-public-tenders/GUIDE-closing-soon-eu-tenders.md) | Tenders closing within 30 days (`deadlineUrgency == "urgent"` / `"soon"`) | [JSON](eu-ted-public-tenders/sample-dataset.json) · [CSV](eu-ted-public-tenders/sample-dataset.csv) |
+
 ## Actors
 
 | Actor | Price | Workflows & starters |
 |---|---|---|
 | [SEC EDGAR Filings & 8-K Signals](https://apify.com/omnilertlab/sec-edgar-filings) | $0.002 per item | [sec-edgar-filings](sec-edgar-filings/) |
 | [FDA Enforcement Recalls — Drug, Food & Device Monitor](https://apify.com/omnilertlab/openfda-enforcement-recalls) | $0.002 per item | [openfda-enforcement-recalls](openfda-enforcement-recalls/) |
-| [US Federal Spending & Contract Awards](https://apify.com/omnilertlab/usaspending-federal-awards) | $0.002 per item | [usaspending-federal-awards](usaspending-federal-awards/) |
+| [US Federal Spending & Contract Awards](https://apify.com/omnilertlab/usaspending-federal-awards) | $0.002 per item | [usaspending-federal-awards](usaspending-federal-awards/) · [guide](usaspending-federal-awards/GUIDE-new-vendor-awards.md) |
 | [Clinical Trials Studies & Recruiting Monitor](https://apify.com/omnilertlab/clinicaltrials-studies) | $0.002 per item | [clinicaltrials-studies](clinicaltrials-studies/) |
-| [SEC Form 4 Insider Trades & 13F Holdings](https://apify.com/omnilertlab/sec-form4-insider-13f) | $0.002 per item | [sec-form4-insider-13f](sec-form4-insider-13f/) |
+| [SEC Form 4 Insider Trades & 13F Holdings](https://apify.com/omnilertlab/sec-form4-insider-13f) | $0.002 per item | [sec-form4-insider-13f](sec-form4-insider-13f/) · [guide](sec-form4-insider-13f/GUIDE-insider-cluster-signals.md) |
 | [Federal Register Rules & Notices Monitor](https://apify.com/omnilertlab/federal-register-rulemaking) | $0.002 per item | [federal-register-rulemaking](federal-register-rulemaking/) |
-| [EU Public Tenders & Contract Awards Monitor](https://apify.com/omnilertlab/eu-ted-public-tenders) | $0.002 per item | [eu-ted-public-tenders](eu-ted-public-tenders/) |
-| [SEC Form D Funding Leads](https://apify.com/omnilertlab/sec-form-d-funding) | $0.002 per item | [sec-form-d-funding](sec-form-d-funding/) |
+| [EU Public Tenders & Contract Awards Monitor](https://apify.com/omnilertlab/eu-ted-public-tenders) | $0.002 per item | [eu-ted-public-tenders](eu-ted-public-tenders/) · [guide](eu-ted-public-tenders/GUIDE-closing-soon-eu-tenders.md) |
+| [SEC Form D Funding Leads](https://apify.com/omnilertlab/sec-form-d-funding) | $0.002 per item | [sec-form-d-funding](sec-form-d-funding/) · [guide](sec-form-d-funding/GUIDE-find-funded-startups.md) |
 | [Grants.gov Grant Opportunities](https://apify.com/omnilertlab/grants-gov-opportunities) | $0.001 per item | [grants-gov-opportunities](grants-gov-opportunities/) |
 
 ## Use it
@@ -36,18 +52,23 @@ per-result fee. You only pay for validated results.
 
 ### n8n (alerts) + sample datasets
 
-Four Actors also ship a second template, `<actor>/n8n-workflow-alert.json`,
+Seven Actors also ship a second template, `<actor>/n8n-workflow-alert.json`,
 which runs daily at 08:30, keeps only the high-value items, and posts one
 Slack message (zero matches posts nothing):
 
-- EU TED — only `deadlineUrgency == "urgent"` tenders (closing within 7 days).
+- SEC Form D — only first-time raises of $1M+ (`raisingHistory == "first-time"` and `totalAmountSoldUsd >= 1000000`). See the [guide](sec-form-d-funding/GUIDE-find-funded-startups.md).
+- SEC Form 4/13F — only insider clusters (`insiderSignal == "cluster-buy"` or `"cluster-sell"`). See the [guide](sec-form4-insider-13f/GUIDE-insider-cluster-signals.md).
+- USAspending — only new vendors (`vendorStatus == "new-vendor"`). See the [guide](usaspending-federal-awards/GUIDE-new-vendor-awards.md).
+- EU TED — only tenders closing within 30 days (`deadlineUrgency == "urgent"` or `"soon"`). See the [guide](eu-ted-public-tenders/GUIDE-closing-soon-eu-tenders.md).
 - OpenFDA — only `classification == "Class I"` recalls.
 - ClinicalTrials — only `overallStatus == "RECRUITING"` studies.
 - Federal Register — only final rules (`type == "Rule"`).
 
-Each of those four folders also holds `sample-dataset.json` — 5 real items
+Each of those seven folders also holds `sample-dataset.json` — 5 real items
 from a verified live run (run id in the Actor's README) — so you can test a
-parser or the alert filter without spending a run.
+parser or the alert filter without spending a run. The four guided Actors
+(Form D, Form 4/13F, USAspending, EU TED) also ship `sample-dataset.csv`
+with the same 5 rows.
 
 ### MCP (AI agents)
 
