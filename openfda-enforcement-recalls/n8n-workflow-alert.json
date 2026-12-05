@@ -1,5 +1,5 @@
 {
-  "name": "Class I FDA Recalls — Slack Alert — Apify",
+  "name": "Class I FDA Recalls \u2014 Slack Alert \u2014 Apify",
   "nodes": [
     {
       "id": "schedule-trigger",
@@ -46,7 +46,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"runInput\": {\"category\": \"drug\", \"classification\": \"\", \"deduplicate\": false, \"endDate\": \"\", \"maxResults\": 5, \"search\": \"\", \"startDate\": \"\", \"status\": \"\"}}"
+        "jsonBody": "{\"runInput\": {\"category\": \"drug\", \"classification\": \"\", \"deduplicate\": true, \"endDate\": \"\", \"maxResults\": 5, \"search\": \"\", \"startDate\": \"\", \"status\": \"\"}}"
       }
     },
     {
@@ -85,7 +85,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const items = $input.all().map(i => i.json);\nconst kept = items.filter(it => it.classification === 'Class I');\nif (kept.length === 0) return [{ json: { text: '' } }];\nconst lines = kept.map(it => '• ' + (it.recallNumber || '') + ' — ' + (it.recallingFirm || '') + ': ' + (it.productDescription || '').slice(0, 120) + ' | ' + (it.reasonForRecall || ''));\nconst header = '🚨 {n} new Class I FDA recall(s) — most serious classification'.replace('{n}', String(kept.length));\nreturn [{ json: { text: header + '\\n' + lines.join('\\n') } }];"
+        "jsCode": "const items = $input.all().map(i => i.json);\nconst kept = items.filter(it => it.classification === 'Class I');\nif (kept.length === 0) return [{ json: { text: '' } }];\nconst lines = kept.map(it => '\u2022 ' + (it.recallNumber || '') + ' \u2014 ' + (it.recallingFirm || '') + ': ' + (it.productDescription || '').slice(0, 120) + ' | ' + (it.reasonForRecall || ''));\nconst header = '\ud83d\udea8 {n} new Class I FDA recall(s) \u2014 most serious classification'.replace('{n}', String(kept.length));\nreturn [{ json: { text: header + '\\n' + lines.join('\\n') } }];"
       }
     },
     {
@@ -153,7 +153,7 @@
               "id": "note",
               "name": "note",
               "type": "string",
-              "value": "Set the APIFY_TOKEN environment variable (or an n8n HTTP Header Auth credential) and replace https://hooks.slack.com/services/YOUR/WEBHOOK/URL with your Slack incoming-webhook URL before activating. The filter keeps only Class I recalls (most serious — reasonable probability of serious harm); edit the 'Filter high-value items' node to change it. Zero matches posts nothing. Never commit a token or webhook URL."
+              "value": "Set the APIFY_TOKEN environment variable (or an n8n HTTP Header Auth credential) and replace https://hooks.slack.com/services/YOUR/WEBHOOK/URL with your Slack incoming-webhook URL before activating. The filter keeps only Class I recalls (most serious \u2014 reasonable probability of serious harm); edit the 'Filter high-value items' node to change it. Zero matches posts nothing. Never commit a token or webhook URL."
             }
           ],
           "options": {}

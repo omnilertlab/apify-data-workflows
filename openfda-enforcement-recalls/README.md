@@ -29,16 +29,38 @@ Set `deduplicate` to `true` for a zero-duplicate daily feed: the Actor skips rec
 
 ## Sample dataset
 
-`sample-dataset.json` holds 5 real recall records from live run `c20la86kg0nYhEaFZ` (2026-12-02, default input, `category: "drug"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. All 5 records in this sample are `Class II`, so the alert filter matches nothing on it — on live runs it fires only for `Class I` recalls, the most serious classification.
+`sample-dataset.json` + `sample-dataset.csv` hold the same 5 real recall
+records from live run `goFGf32K8gfTYeskQ` (2026-12-05, default input,
+`category: "drug"`) — real output, not mock data. Use them to test a parser,
+a dashboard, or the alert workflow below without spending a run. All 5
+records in this sample are `Class II`, so the alert filter matches nothing
+on it — on live runs it fires only for `Class I` recalls, the most serious
+classification. Note the feed had not moved since the previous sample
+(2026-12-02): the newest report date is still 20261125 — the FDA
+drug-enforcement feed publishes in batches, and no new drug recalls were
+reported Dec 2–5. See the [guide](GUIDE-class-i-recall-watch.md) for the
+worked example.
 
 ## Alert workflow
 
-`n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `classification == "Class I"` recalls, and posts one Slack message per day listing them (recall number, firm, product, reason). Zero Class I recalls posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
+`n8n-workflow-alert.json` runs the Actor daily at 08:30 with the monitor
+input from the [guide](GUIDE-class-i-recall-watch.md) (`category: "drug"`,
+`deduplicate: true`, `maxResults: 5`), keeps only `classification == "Class I"`
+recalls, and posts one Slack message per day listing them (recall number, firm,
+product, reason). Zero Class I recalls posts nothing. Replace
+`https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack
+incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the
+"Filter high-value items" node to change the filter. The workflow's
+`runInput` matches the guide's monitor input exactly, and the filter was
+node-tested against the real sample (keeps 0 of 5 Class II rows) and a mixed
+input with a real Class I fixture (keeps exactly that row).
 
 ## Files in this folder
 
+- `GUIDE-class-i-recall-watch.md` — problem-first guide: the Class I recall watch job, the exact daily-monitor input, what each signal field means, and a worked example from live run `goFGf32K8gfTYeskQ` (2026-12-05).
 - `n8n-workflow-alert.json` — import into n8n: daily 08:30 Class I recall Slack alert (see above).
-- `sample-dataset.json` — 5 real recall records from live run `c20la86kg0nYhEaFZ` (2026-12-02).
+- `sample-dataset.json` — 5 real recall records from live run `goFGf32K8gfTYeskQ` (2026-12-05).
+- `sample-dataset.csv` — the same 5 rows as CSV.
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.

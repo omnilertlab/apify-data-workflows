@@ -27,13 +27,14 @@ fabricated — so you can test the filter before spending a run.
 | Find EU tenders closing soon — before the deadline passes | [Find EU tenders closing soon](eu-ted-public-tenders/GUIDE-closing-soon-eu-tenders.md) | Tenders closing within 30 days (`deadlineUrgency == "urgent"` / `"soon"`) | [JSON](eu-ted-public-tenders/sample-dataset.json) · [CSV](eu-ted-public-tenders/sample-dataset.csv) |
 | Find federal grants closing soon — before the deadline passes | [Find federal grants closing soon](grants-gov-opportunities/GUIDE-closing-soon-grants.md) | Grants closing within 30 days (`closingSoon == true`) | [JSON](grants-gov-opportunities/sample-dataset.json) · [CSV](grants-gov-opportunities/sample-dataset.csv) |
 | Never miss a new 8-K from your watchlist | [Never miss a new 8-K](sec-edgar-filings/GUIDE-new-8k-filings.md) | New material-event filings (`filingType == "8-K"`) | [JSON](sec-edgar-filings/sample-dataset.json) · [CSV](sec-edgar-filings/sample-dataset.csv) |
+| Catch a Class I FDA recall the morning it lands | [Never miss a Class I FDA recall](openfda-enforcement-recalls/GUIDE-class-i-recall-watch.md) | Class I recalls only (`classification == "Class I"`) | [JSON](openfda-enforcement-recalls/sample-dataset.json) · [CSV](openfda-enforcement-recalls/sample-dataset.csv) |
 
 ## Actors
 
 | Actor | Price | Workflows & starters |
 |---|---|---|
 | [SEC EDGAR Filings & 8-K Signals](https://apify.com/omnilertlab/sec-edgar-filings) | $0.002 per item | [sec-edgar-filings](sec-edgar-filings/) · [guide](sec-edgar-filings/GUIDE-new-8k-filings.md) |
-| [FDA Enforcement Recalls — Drug, Food & Device Monitor](https://apify.com/omnilertlab/openfda-enforcement-recalls) | $0.002 per item | [openfda-enforcement-recalls](openfda-enforcement-recalls/) |
+| [FDA Enforcement Recalls — Drug, Food & Device Monitor](https://apify.com/omnilertlab/openfda-enforcement-recalls) | $0.002 per item | [openfda-enforcement-recalls](openfda-enforcement-recalls/) · [guide](openfda-enforcement-recalls/GUIDE-class-i-recall-watch.md) |
 | [US Federal Spending & Contract Awards](https://apify.com/omnilertlab/usaspending-federal-awards) | $0.002 per item | [usaspending-federal-awards](usaspending-federal-awards/) · [guide](usaspending-federal-awards/GUIDE-new-vendor-awards.md) |
 | [Clinical Trials Studies & Recruiting Monitor](https://apify.com/omnilertlab/clinicaltrials-studies) | $0.002 per item | [clinicaltrials-studies](clinicaltrials-studies/) |
 | [SEC Form 4 Insider Trades & 13F Holdings](https://apify.com/omnilertlab/sec-form4-insider-13f) | $0.002 per item | [sec-form4-insider-13f](sec-form4-insider-13f/) · [guide](sec-form4-insider-13f/GUIDE-insider-cluster-signals.md) |
@@ -64,14 +65,14 @@ Slack message (zero matches posts nothing):
 - EU TED — only tenders closing within 30 days (`deadlineUrgency == "urgent"` or `"soon"`). See the [guide](eu-ted-public-tenders/GUIDE-closing-soon-eu-tenders.md).
 - Grants.gov — only grants closing within 30 days (`closingSoon == true`). See the [guide](grants-gov-opportunities/GUIDE-closing-soon-grants.md).
 - SEC EDGAR — only new 8-K filings (`filingType == "8-K"`). See the [guide](sec-edgar-filings/GUIDE-new-8k-filings.md).
-- OpenFDA — only `classification == "Class I"` recalls.
+- OpenFDA — only `classification == "Class I"` recalls. See the [guide](openfda-enforcement-recalls/GUIDE-class-i-recall-watch.md).
 - ClinicalTrials — only `overallStatus == "RECRUITING"` studies.
 - Federal Register — only final rules (`type == "Rule"`).
 
 Each of those nine folders also holds `sample-dataset.json` — 5 real items
 from a verified live run (run id in the Actor's README) — so you can test a
-parser or the alert filter without spending a run. The six guided Actors
-(Form D, Form 4/13F, USAspending, EU TED, Grants.gov, SEC EDGAR) also ship `sample-dataset.csv`
+parser or the alert filter without spending a run. The seven guided Actors
+(Form D, Form 4/13F, USAspending, EU TED, Grants.gov, SEC EDGAR, OpenFDA) also ship `sample-dataset.csv`
 with the same 5 rows.
 
 ### MCP (AI agents)
