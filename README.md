@@ -28,6 +28,8 @@ fabricated — so you can test the filter before spending a run.
 | Find federal grants closing soon — before the deadline passes | [Find federal grants closing soon](grants-gov-opportunities/GUIDE-closing-soon-grants.md) | Grants closing within 30 days (`closingSoon == true`) | [JSON](grants-gov-opportunities/sample-dataset.json) · [CSV](grants-gov-opportunities/sample-dataset.csv) |
 | Never miss a new 8-K from your watchlist | [Never miss a new 8-K](sec-edgar-filings/GUIDE-new-8k-filings.md) | New material-event filings (`filingType == "8-K"`) | [JSON](sec-edgar-filings/sample-dataset.json) · [CSV](sec-edgar-filings/sample-dataset.csv) |
 | Catch a Class I FDA recall the morning it lands | [Never miss a Class I FDA recall](openfda-enforcement-recalls/GUIDE-class-i-recall-watch.md) | Class I recalls only (`classification == "Class I"`) | [JSON](openfda-enforcement-recalls/sample-dataset.json) · [CSV](openfda-enforcement-recalls/sample-dataset.csv) |
+| Find trials that just opened enrolment for a watched condition | [Find newly recruiting trials](clinicaltrials-studies/GUIDE-newly-recruiting-trials.md) | Newly recruiting trials (`overallStatus == "RECRUITING"`) | [JSON](clinicaltrials-studies/sample-dataset.json) · [CSV](clinicaltrials-studies/sample-dataset.csv) |
+| Never miss a new final rule from any agency | [Never miss a new final rule](federal-register-rulemaking/GUIDE-new-final-rules.md) | Final rules only (`type == "Rule"`) | [JSON](federal-register-rulemaking/sample-dataset.json) · [CSV](federal-register-rulemaking/sample-dataset.csv) |
 
 ## Actors
 
@@ -36,9 +38,9 @@ fabricated — so you can test the filter before spending a run.
 | [SEC EDGAR Filings & 8-K Signals](https://apify.com/omnilertlab/sec-edgar-filings) | $0.002 per item | [sec-edgar-filings](sec-edgar-filings/) · [guide](sec-edgar-filings/GUIDE-new-8k-filings.md) |
 | [FDA Enforcement Recalls — Drug, Food & Device Monitor](https://apify.com/omnilertlab/openfda-enforcement-recalls) | $0.002 per item | [openfda-enforcement-recalls](openfda-enforcement-recalls/) · [guide](openfda-enforcement-recalls/GUIDE-class-i-recall-watch.md) |
 | [US Federal Spending & Contract Awards](https://apify.com/omnilertlab/usaspending-federal-awards) | $0.002 per item | [usaspending-federal-awards](usaspending-federal-awards/) · [guide](usaspending-federal-awards/GUIDE-new-vendor-awards.md) |
-| [Clinical Trials Studies & Recruiting Monitor](https://apify.com/omnilertlab/clinicaltrials-studies) | $0.002 per item | [clinicaltrials-studies](clinicaltrials-studies/) |
+| [Clinical Trials Studies & Recruiting Monitor](https://apify.com/omnilertlab/clinicaltrials-studies) | $0.002 per item | [clinicaltrials-studies](clinicaltrials-studies/) · [guide](clinicaltrials-studies/GUIDE-newly-recruiting-trials.md) |
 | [SEC Form 4 Insider Trades & 13F Holdings](https://apify.com/omnilertlab/sec-form4-insider-13f) | $0.002 per item | [sec-form4-insider-13f](sec-form4-insider-13f/) · [guide](sec-form4-insider-13f/GUIDE-insider-cluster-signals.md) |
-| [Federal Register Rules & Notices Monitor](https://apify.com/omnilertlab/federal-register-rulemaking) | $0.002 per item | [federal-register-rulemaking](federal-register-rulemaking/) |
+| [Federal Register Rules & Notices Monitor](https://apify.com/omnilertlab/federal-register-rulemaking) | $0.002 per item | [federal-register-rulemaking](federal-register-rulemaking/) · [guide](federal-register-rulemaking/GUIDE-new-final-rules.md) |
 | [EU Public Tenders & Contract Awards Monitor](https://apify.com/omnilertlab/eu-ted-public-tenders) | $0.002 per item | [eu-ted-public-tenders](eu-ted-public-tenders/) · [guide](eu-ted-public-tenders/GUIDE-closing-soon-eu-tenders.md) |
 | [SEC Form D Funding Leads](https://apify.com/omnilertlab/sec-form-d-funding) | $0.002 per item | [sec-form-d-funding](sec-form-d-funding/) · [guide](sec-form-d-funding/GUIDE-find-funded-startups.md) |
 | [Grants.gov Grant Opportunities](https://apify.com/omnilertlab/grants-gov-opportunities) | $0.001 per item | [grants-gov-opportunities](grants-gov-opportunities/) · [guide](grants-gov-opportunities/GUIDE-closing-soon-grants.md) |
@@ -71,8 +73,8 @@ Slack message (zero matches posts nothing):
 
 Each of those nine folders also holds `sample-dataset.json` — 5 real items
 from a verified live run (run id in the Actor's README) — so you can test a
-parser or the alert filter without spending a run. The seven guided Actors
-(Form D, Form 4/13F, USAspending, EU TED, Grants.gov, SEC EDGAR, OpenFDA) also ship `sample-dataset.csv`
+parser or the alert filter without spending a run. The nine guided Actors
+(Form D, Form 4/13F, USAspending, EU TED, Grants.gov, SEC EDGAR, OpenFDA, ClinicalTrials, Federal Register) also ship `sample-dataset.csv`
 with the same 5 rows.
 
 ### MCP (AI agents)
