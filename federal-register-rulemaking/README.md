@@ -26,11 +26,11 @@ Set `deduplicate` to `true` for a zero-duplicate daily feed: documents already r
 
 ## Sample dataset
 
-`sample-dataset.json` holds 5 real documents from live run `cvUNyDLHPXBp4pUqQ` (2026-12-02, default input, `searchTerm: "artificial intelligence"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. 1 of the 5 documents is a final `Rule`, so the alert filter fires once on this sample.
+`sample-dataset.json` holds 5 real final rules from live run `1JsBcuqXwgCWrD05F` (2026-12-05, monitor input `documentType: "RULE"` + `deduplicate: false`, all agencies, no search term) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. All 5 documents are final `Rule`s published 2026-12-07 (the Monday issue, listed by the API over the weekend), 2 of them from Homeland Security. The worked example is in `GUIDE-new-final-rules.md` in this folder. The previous sample (run `cvUNyDLHPXBp4pUqQ`, 2026-12-02, `searchTerm: "artificial intelligence"`, 1 of 5 a final Rule) is superseded by this one.
 
 ## Alert workflow
 
-`n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `type == "Rule"` documents (final rules), and posts one Slack message per day listing them (document number, title, agency, publication date, link). Zero new rules posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
+`n8n-workflow-alert.json` runs the Actor daily at 08:30 with the monitor input (`documentType: "RULE"`, `deduplicate: true`, `maxResults: 5`, all agencies, no search term), keeps only `type == "Rule"` documents (final rules), and posts one Slack message per day listing them (document number, title, agency, publication date, link). Zero new rules posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter. The filter keeps 5/5 rows on the sample dataset (the input already restricts to final rules — the filter is the gate if you widen `documentType` to `any`).
 
 ## Plug-and-play
 
@@ -46,8 +46,10 @@ Copy, paste, run — 5 Federal Register documents about artificial intelligence.
 
 ## Files in this folder
 
+- `GUIDE-new-final-rules.md` — problem-first guide: never miss a new final rule (monitor input, signal fields, worked example from live run `1JsBcuqXwgCWrD05F`).
 - `n8n-workflow-alert.json` — import into n8n: daily 08:30 new-rules Slack alert (see above).
-- `sample-dataset.json` — 5 real documents from live run `cvUNyDLHPXBp4pUqQ` (2026-12-02).
+- `sample-dataset.json` — 5 real final rules from live run `1JsBcuqXwgCWrD05F` (2026-12-05).
+- `sample-dataset.csv` — the same 5 rows as CSV (identical document numbers, types, dates).
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.
