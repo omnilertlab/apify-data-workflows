@@ -26,16 +26,22 @@ Set `deduplicate` to `true` to skip studies already returned on an earlier run (
 
 ## Sample dataset
 
-`sample-dataset.json` holds 5 real studies from live run `xJx8skPEVa4kgKlia` (2026-12-02, default input, `queryTerm: "diabetes"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. 1 of the 5 studies is `RECRUITING`, so the alert filter fires once on this sample.
+`sample-dataset.json` + `sample-dataset.csv` hold 5 real studies from live run `hXXxjZ9Yno1hu5dg8` (2026-12-05, default input, `queryTerm: "diabetes"`) — real output, not mock data. Use them to test a parser, a dashboard, or the alert workflow below without spending a run. 0 of the 5 studies is `RECRUITING` (3 `COMPLETED`, 1 `ACTIVE_NOT_RECRUITING`, 1 `UNKNOWN`), so the alert filter fires zero times on this sample — that is the correct behaviour, stated in the guide. Total enrollment across the 5 studies: 843.
+
+## Problem-first guide
+
+`GUIDE-newly-recruiting-trials.md` — the B2B job (newly recruiting studies for a watched condition), the exact daily-monitor input, signal-field meanings, and a worked example from the live run above, including the honest reads: the registry's free-text search is a relevance search, not a strict condition filter, and a 2009-completed study can surface as "new" when its record was recently updated.
 
 ## Alert workflow
 
-`n8n-workflow-alert.json` runs the Actor daily at 08:30, keeps only `overallStatus == "RECRUITING"` studies, and posts one Slack message per day listing them (NCT id, title, sponsor, conditions, link). Zero recruiting studies posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter.
+`n8n-workflow-alert.json` runs the Actor daily at 08:30 with the guide's monitor input (`queryTerm: "diabetes"`, `deduplicate: true`, `maxResults: 5`), keeps only `overallStatus == "RECRUITING"` studies, and posts one Slack message per day listing them (NCT id, title, sponsor, conditions, link). Zero recruiting studies posts nothing. Replace `https://hooks.slack.com/services/YOUR/WEBHOOK/URL` with your Slack incoming-webhook URL and set `APIFY_TOKEN` before activating; edit the "Filter high-value items" node to change the filter. The filter was node-tested against the real sample (keeps 0/5, posts nothing) and a mixed input with a real recruiting fixture (NCT07083882, verified still `RECRUITING` on the public ClinicalTrials.gov API) — keeps exactly that row.
 
 ## Files in this folder
 
+- `GUIDE-newly-recruiting-trials.md` — problem-first guide: newly recruiting studies for a watched condition, with the exact daily-monitor input and a worked example from live run `hXXxjZ9Yno1hu5dg8`.
 - `n8n-workflow-alert.json` — import into n8n: daily 08:30 recruiting-trials Slack alert (see above).
-- `sample-dataset.json` — 5 real studies from live run `xJx8skPEVa4kgKlia` (2026-12-02).
+- `sample-dataset.json` — 5 real studies from live run `hXXxjZ9Yno1hu5dg8` (2026-12-05).
+- `sample-dataset.csv` — the same 5 studies as CSV (identical NCT ids, statuses, enrollments).
 
 - `n8n-workflow.json` — import into n8n: runs the Actor daily at 09:00 and fetches the results. Set your Apify token in the `APIFY_TOKEN` environment variable (never commit a token).
 - `mcp-config.json` — hosted Apify MCP server URL plus a local MCP server config for Claude Desktop / any MCP client.

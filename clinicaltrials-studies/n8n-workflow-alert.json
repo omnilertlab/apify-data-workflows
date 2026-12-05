@@ -46,7 +46,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"runInput\": {\"maxResults\": 5, \"overallStatus\": \"any\", \"queryTerm\": \"diabetes\", \"studyType\": \"any\", \"deduplicate\": false}}"
+        "jsonBody": "{\"runInput\": {\"maxResults\": 5, \"overallStatus\": \"any\", \"queryTerm\": \"diabetes\", \"studyType\": \"any\", \"deduplicate\": true}}"
       }
     },
     {
