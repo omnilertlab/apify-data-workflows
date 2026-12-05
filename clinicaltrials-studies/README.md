@@ -22,6 +22,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 Set `deduplicate` to `true` to skip studies already returned on an earlier run (named Key-Value Store `seen-clinicaltrials`, 30-day retention) — skipped studies cost nothing, and each saved item carries `deduplicated: true`.
 
+**Run summary (v0.3.0):** every run also writes one compact `run-summary` record (`recordType: 'run-summary'`) to the Actor's default Key-Value Store under key `RUN_SUMMARY` — `runStartedAt`, `query`, `itemsSaved`, `itemsSkippedDedup`, `hitsExamined`, `chargeLimitReached`, `countsByOverallStatus` (top 5), `topSponsors` (top 5, `{name, count}`), `newestCompletionDate` — computed from that run's saved items only. Fetch it via `GET /v2/key-value-stores/{defaultKeyValueStoreId}/records/RUN_SUMMARY`, or with the Apify Client `client.key_value_store(storeId).get_record('RUN_SUMMARY')`, or the MCP `get-key-value-store-record` tool with key `RUN_SUMMARY`. The dataset holds only uniform study rows by default; only with input `includeSummaryInDataset: true` is the summary also appended as the last dataset item (never charged, never counts toward `maxResults`).
+
 ## Sample dataset
 
 `sample-dataset.json` holds 5 real studies from live run `xJx8skPEVa4kgKlia` (2026-12-02, default input, `queryTerm: "diabetes"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. 1 of the 5 studies is `RECRUITING`, so the alert filter fires once on this sample.

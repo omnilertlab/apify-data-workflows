@@ -25,6 +25,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 Set `deduplicate` to `true` for a zero-duplicate daily feed: the Actor skips recall records already returned on an earlier run (named Key-Value Store `seen-openfda`, 30-day retention) at no charge, and each saved item carries `deduplicated: true`.
 
+**Run summary (v0.3.0):** every run also writes one compact `run-summary` record (`recordType: 'run-summary'`) to the Actor's default Key-Value Store under key `RUN_SUMMARY` — `runStartedAt`, `query`, `itemsSaved`, `itemsSkippedDedup`, `hitsExamined`, `chargeLimitReached`, `countsByClassification` (`Class I` / `Class II` / `Class III` — all three keys always present), `topRecallingFirms` (top 5, `{name, count}`), `newestReportDate` — computed from that run's saved items only. Fetch it via `GET /v2/key-value-stores/{defaultKeyValueStoreId}/records/RUN_SUMMARY`, or with the Apify Client `client.key_value_store(storeId).get_record('RUN_SUMMARY')`, or the MCP `get-key-value-store-record` tool with key `RUN_SUMMARY`. The dataset holds only uniform recall rows by default; only with input `includeSummaryInDataset: true` is the summary also appended as the last dataset item (never charged, never counts toward `maxResults`).
+
 ## Sample dataset
 
 `sample-dataset.json` holds 5 real recall records from live run `c20la86kg0nYhEaFZ` (2026-12-02, default input, `category: "drug"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. All 5 records in this sample are `Class II`, so the alert filter matches nothing on it — on live runs it fires only for `Class I` recalls, the most serious classification.

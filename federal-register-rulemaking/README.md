@@ -22,6 +22,8 @@ Click **Start** on the Store page with the prefilled defaults, or use this input
 
 Set `deduplicate` to `true` for a zero-duplicate daily feed: documents already returned on an earlier run are skipped free (named Key-Value Store `seen-federal-register`, 30-day retention) and each saved item carries `deduplicated: true`.
 
+**Run summary (v0.3.0):** every run also writes one compact `run-summary` record (`recordType: 'run-summary'`) to the Actor's default Key-Value Store under key `RUN_SUMMARY` — `runStartedAt`, `query`, `itemsSaved`, `itemsSkippedDedup`, `hitsExamined`, `chargeLimitReached`, `countsByType` (top 5), `topAgencies` (top 5, `{name, count}`), `newestPublicationDate` — computed from that run's saved items only. Fetch it via `GET /v2/key-value-stores/{defaultKeyValueStoreId}/records/RUN_SUMMARY`, or with the Apify Client `client.key_value_store(storeId).get_record('RUN_SUMMARY')`, or the MCP `get-key-value-store-record` tool with key `RUN_SUMMARY`. The dataset holds only uniform document rows by default; only with input `includeSummaryInDataset: true` is the summary also appended as the last dataset item (never charged, never counts toward `maxResults`).
+
 ## Sample dataset
 
 `sample-dataset.json` holds 5 real documents from live run `cvUNyDLHPXBp4pUqQ` (2026-12-02, default input, `searchTerm: "artificial intelligence"`) — real output, not mock data. Use it to test a parser, a dashboard, or the alert workflow below without spending a run. 1 of the 5 documents is a final `Rule`, so the alert filter fires once on this sample.
