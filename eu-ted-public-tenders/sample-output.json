@@ -1,25 +1,19 @@
 [
   {
     "recordType": "eu-ted-notice",
-    "noticeId": "831790-2026",
-    "title": "Poland – Media storage and reader devices – \"Cyfryzacja powiatu bieruńsko-lędzińskiego oraz podległych jednostek” – w zakresie infrastruktury informatycznej [vol.2]",
-    "buyerName": "Powiat Bieruńsko-Lędziński",
-    "buyerNameNormalized": "powiat bieru sko l dzi ski",
-    "buyerCountry": "POL",
+    "noticeId": "853860-2026",
+    "title": "Romania – Software maintenance and repair services – Servicii de mentenanta, suport tehnic si dezvoltare de module si functionalitati noi pentru sistemul informatic de contabilitate, resurse umane si salarizare",
+    "buyerName": "SENATUL ROMANIEI",
+    "buyerNameNormalized": "senatul romaniei",
+    "buyerCountry": "ROU",
     "noticeType": "cn-standard",
-    "publicationDate": "2026-11-30",
-    "deadline": "2026-12-07",
-    "deadlineUrgency": "urgent",
+    "publicationDate": "2026-12-08",
+    "deadline": "2026-12-28",
+    "deadlineUrgency": "soon",
     "estimatedValue": null,
-    "cpvCodes": [
-      "30233000",
-      "30200000",
-      "30211000",
-      "30213100",
-      "30236000"
-    ],
-    "sourceUrl": "https://ted.europa.eu/en/notice/831790-2026",
-    "documentUrl": "https://ted.europa.eu/en/notice/831790-2026/xml",
+    "cpvCodes": "72267000, 72243000",
+    "sourceUrl": "https://ted.europa.eu/en/notice/853860-2026",
+    "documentUrl": "https://ted.europa.eu/en/notice/853860-2026/xml",
     "deduplicated": false
   }
 ]

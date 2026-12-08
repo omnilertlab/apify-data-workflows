@@ -1,27 +1,22 @@
 [
   {
-    "opportunityId": "364307",
-    "opportunityNumber": "DOS-MANAMA-PD-2027-001",
-    "title": "U.S. Mission to the Kingdom of Bahrain Annual Program Statement (Public Diplomacy Small Grants Program)",
-    "agency": "U.S. Mission to Bahrain",
-    "agencyCode": "DOS-BAH",
-    "topAgency": "Department of State",
+    "opportunityId": "361205",
+    "opportunityNumber": "RFA-DA-28-014",
+    "title": "BRAIN Initiative: Brain Behavior Quantification and Synchronization &ndash; Transformative Research on Behavior at the Organismal Level (U01 Clinical Trial Not Allowed)",
+    "agency": "National Institutes of Health",
+    "agencyCode": "HHS-NIH11",
+    "topAgency": "Department of Health and Human Services",
     "oppStatus": "posted",
-    "openDate": "2026-11-25",
-    "closeDate": "2027-08-15",
-    "daysUntilClose": 258,
+    "openDate": "2026-12-07",
+    "closeDate": "2028-10-13",
+    "daysUntilClose": 675,
     "closingSoon": false,
-    "awardCeilingUsd": 80000,
-    "awardFloorUsd": 5000,
-    "eligibility": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
-    "fundingInstruments": [
-      "Grant"
-    ],
-    "cfdaNumbers": [
-      "19.022",
-      "19.040"
-    ],
-    "sourceUrl": "https://www.grants.gov/search-results-detail/364307",
+    "awardCeilingUsd": null,
+    "awardFloorUsd": null,
+    "eligibility": "Independent school districts; Public and State controlled institutions of higher education; Private institutions of higher education; For profit organizations other than small businesses; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); County governments; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+    "fundingInstruments": "Cooperative Agreement",
+    "cfdaNumbers": "93.00S, 93.24R, 93.473, 93.543, 93.AGR, 93.BZ1, 93.DA1",
+    "sourceUrl": "https://www.grants.gov/search-results-detail/361205",
     "deduplicated": false
   }
 ]
